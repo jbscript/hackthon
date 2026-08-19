@@ -1,0 +1,25 @@
+U.S. BANK ENTERPRISE RISK & COMPLIANCE POLICY MANUAL
+Document Version: 2026.2 | Security Level: Internal Confidential
+
+SECTION 4: TRANSACTION VELOCITY & GEOGRAPHIC ANOMALIES
+
+Section 4.1: General Geographic Risk Thresholds
+Transactions originating outside a customer's primary residential country or registered home metropolitan statistical area (MSA) require secondary risk evaluation unless prior travel notice was registered. High-risk geographic corridors warrant real-time step-up authentication.
+
+Section 4.2: Impossible Travel Velocity & Sequential Location Anomalies
+(a) Definition: Impossible Travel Velocity occurs when two or more card-present or card-not-present transactions associated with the same account or payment card occur within a time delta (Δt) that is physically impossible for human travel between the respective transaction locations, given standard commercial aviation and transport speeds.
+(b) Risk Threshold: Any sequence of transactions indicating an implied transit speed exceeding 500 miles per hour (800 km/h) without an intervening flight itinerary verification on file MUST be flagged as HIGH RISK (Risk Score >= 80/100).
+(c) Action Required: If a physical point-of-sale (POS card-present) transaction occurs in Location A (e.g., Minneapolis, USA) and a subsequent card-not-present or online transaction occurs in Location B (e.g., London, UK) within less than 4 hours, immediate temporary freeze of payment credentials and automated fraud investigation ticket creation are required.
+
+SECTION 5: CYBERSECURITY, IP REPUTATION & NETWORK RISK
+
+Section 5.1: IP Geolocation Matching
+All digital banking sessions and online payment gateway interactions must log the originating IPv4/IPv6 address and map it against authorized geolocation databases.
+
+Section 5.2: Device Fingerprint Discrepancies
+When a card-not-present transaction is initiated from a previously unseen device hardware ID combined with an unverified user agent, additional risk scoring points (+25) are appended to the transaction evaluation.
+
+Section 5.3: Anonymizing Proxies, VPNs, and Tor Exit Nodes
+(a) Definition: Anonymizing Proxies include Commercial Virtual Private Networks (VPNs), open relay proxies, datacenter IP ranges, and The Onion Router (Tor) exit nodes configured to obscure the origin IP address of a transaction actor.
+(b) Policy & Mandatory Flagging: Transactions originating from verified Tor exit nodes or active anonymizing proxies during high-value online purchases (exceeding $500.00 USD or 5x the customer's 90-day average transaction amount) are strictly prohibited without secondary out-of-band MFA verification.
+(c) Risk Assessment: Any card-not-present transaction combining an active IP Proxy flag with a non-resident location anomaly automatically qualifies for a HIGH RISK rating (Risk Score >= 85/100) due to severe risk of account takeover (ATO) or stolen credential usage.
